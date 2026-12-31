@@ -16,7 +16,7 @@ directories:
 	done
 
 $(OUT_DIR)/%.html: $(CONTENT_DIR)/%.md template.html reset.css index.css
-	pandoc --toc -s \
+	pandoc -s \
 		--css reset.css \
 		--css index.css \
 		-i $< \

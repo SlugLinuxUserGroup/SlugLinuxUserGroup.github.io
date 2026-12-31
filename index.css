@@ -2,7 +2,7 @@
 
 :root {
   --font-family: "JetBrains Mono", monospace;
-  --line-height: 1.20rem;
+  --line-height: 1.5rem;
   --border-thickness: 2px;
   --text-color: #000;
   --text-color-alt: #666;
@@ -18,7 +18,7 @@
   font-weight: var(--font-weight-normal);
   font-style: normal;
   font-variant-numeric: tabular-nums lining-nums;
-  font-size: 16px;
+  font-size: 100%;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -57,13 +57,9 @@ body {
   padding: var(--line-height) 2ch;
   max-width: calc(min(80ch, round(down, 100%, 1ch)));
   line-height: var(--line-height);
-  overflow-x: hidden;
 }
 
 @media screen and (max-width: 480px) {
-  :root {
-    font-size: 14px;
-  }
   body {
     padding: var(--line-height) 1ch;
   }
@@ -107,10 +103,16 @@ hr:after {
 
 a {
   text-decoration-thickness: var(--border-thickness);
+  overflow-wrap: anywhere;
 }
 
 a:link, a:visited {
   color: var(--text-color);
+}
+
+:focus-visible {
+  outline: 3px solid var(--text-color);
+  outline-offset: 2px;
 }
 
 p {
@@ -161,20 +163,41 @@ table tbody tr:first-child > * {
 th {
   font-weight: 700;
 }
-.width-min {
-  width: 0%;
-}
-.width-auto {
-  width: 100%;
-}
 
 .header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--border-thickness);
+  border: var(--border-thickness) solid var(--text-color);
+  background: var(--text-color);
   margin-bottom: calc(var(--line-height) * 2);
 }
-.header h1 {
+.header * {
   margin: 0;
 }
-.header tr td:last-child {
+.header > div,
+.header dl div > * {
+  background: var(--background-color);
+  padding: calc(var(--line-height) / 4) 1ch;
+}
+.header > div {
+  flex: 999 1 45ch;
+}
+.header dl {
+  display: grid;
+  flex: 1 0 auto;
+  gap: var(--border-thickness);
+}
+.header dl div {
+  display: grid;
+  grid-template-columns: 9ch 1fr;
+  gap: var(--border-thickness);
+}
+.header dt {
+  font-weight: 700;
+}
+.header dd {
+  min-width: 12ch;
   text-align: right;
 }
 
@@ -209,13 +232,15 @@ details[open] summary {
   margin-bottom: var(--line-height);
 }
 
-details ::marker {
-  display: inline-block;
-  content: '▶';
-  margin: 0;
+summary::marker {
+  content: '▶ ';
 }
-details[open] ::marker {
-  content: '▼';
+details[open] > summary::marker {
+  content: '▼ ';
+}
+
+details h3 {
+  margin-top: var(--line-height);
 }
 
 details :last-child {
@@ -324,11 +349,6 @@ input[type=checkbox]:checked:before {
   width: 1ch;
   height: calc(var(--line-height) / 2);
   background: var(--text-color);
-}
-
-button:focus, input:focus {
-  --border-thickness: 3px;
-  outline: none;
 }
 
 input {

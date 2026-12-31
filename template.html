@@ -32,20 +32,22 @@ $endif$
 $for(include-before)$
 $include-before$
 $endfor$
-<table class="header">
-  <tr>
-    <td colspan="2" rowspan="2" class="width-auto">
-      <h1 class="title">$title$</h1>
-      <span class="subtitle">$subtitle$</span>
-    </td>
-    <th>Version</th>
-    <td class="width-min">$version$</td>
-  </tr>
-  <tr>
-    <th>Updated</th>
-    <td class="width-min"><time style="white-space: pre;">$date$</time></td>
-  </tr>
-</table>
+<header class="header">
+  <div>
+    <h1 class="title">$title$</h1>
+    <p class="subtitle">$subtitle$</p>
+  </div>
+  <dl>
+    <div>
+      <dt>Version</dt>
+      <dd>$version$</dd>
+    </div>
+    <div>
+      <dt>Updated</dt>
+      <dd><time datetime="$date$">$date$</time></dd>
+    </div>
+  </dl>
+</header>
 $if(debug)$
 <label class="debug-toggle-label"><input type="checkbox" class="debug-toggle" /> Debug mode</label>
 $endif$
@@ -55,15 +57,9 @@ $if(abstract)$
 $abstract$
 </div>
 $endif$
-$if(toc)$
-<nav id="$idprefix$TOC" role="doc-toc">
-$if(toc-title)$
-<h2 id="$idprefix$toc-title">$toc-title$</h2>
-$endif$
-$table-of-contents$
-</nav>
-$endif$
+<main>
 $body$
+</main>
 $for(include-after)$
 $include-after$
 $endfor$
